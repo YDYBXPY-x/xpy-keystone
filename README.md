@@ -1,37 +1,46 @@
 # XPY Keystone
 
-#### 介绍
-XPY Keystone 是一个 Android Root 模块，提供 Keybox/KeyMint 管理、机型伪装、SOTER 身份、应用作用域、安全补丁和设备诊断等 WebUI 功能
+Android Root 环境下的 KeyMint / Keybox 管理与设备认证辅助模块。
 
-#### 软件架构
-软件架构说明
+本仓库用于发布模块安装包、更新公告，并收集使用反馈和功能需求。
 
+## 下载
 
-#### 安装教程
+最新安装包请到 **Releases** 下载：
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+https://gitee.com/ydybxpy/xpy-keystone/releases
 
-#### 使用说明
+请不要从第三方网盘、群文件或修改版渠道下载。
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+## 反馈与需求
 
-#### 参与贡献
+有问题、建议或新功能需求，请到 **Issues** 提交：
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+https://gitee.com/ydybxpy/xpy-keystone/issues
 
+提交时请尽量写清楚：
 
-#### 特技
+- 手机型号、Android 版本、ROM
+- Root 方案：KernelSU / Magisk 及版本
+- 模块版本
+- 问题现象和复现步骤
+- 相关截图或诊断包
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+请勿在公开 Issue 中泄露账号、证书私钥、设备序列号等敏感信息。
+
+## 安装
+
+1. 从 Releases 下载最新模块 zip。
+2. 在 KernelSU / Magisk 中安装。
+3. 重启设备。
+4. 打开模块 WebUI，按提示完成初始化。
+
+升级模块后建议重启一次。
+
+## 说明
+
+- 使用前请阅读 Release 更新说明。
+- Keybox 请使用合法来源。
+- RKP 修复/签发有风险，仅部分设备支持。
+- 本项目仅供个人设备调试、学习与研究使用。
+- 详细公告和版本说明以 Releases 及酷安发布为准。
