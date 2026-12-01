@@ -1,86 +1,105 @@
 # XPY Keystone
 
-Android Root 环境下的 KeyMint / Keybox 管理与设备认证辅助模块。
+面向 Android Root 环境的 KeyMint / Keybox 管理与设备认证辅助模块。
 
-通过 WebUI 管理 Keybox、证书、机型伪装、SOTER 身份、应用作用域、安全补丁和设备诊断。
+通过 WebUI 集中管理 Keybox、证书、SOTER 身份、应用作用域、PIF 机型伪装、安全补丁与系统诊断。
 
-- [下载最新版](https://gitee.com/ydybxpy/xpy-keystone/releases/latest)
-- [发行版本](https://gitee.com/ydybxpy/xpy-keystone/releases)
-- [反馈问题和需求](https://gitee.com/ydybxpy/xpy-keystone/issues)
+> 本仓库仅发布编译后的模块安装包、版本说明和问题跟踪，不提供源代码。
+
+[下载最新版](https://gitee.com/ydybxpy/xpy-keystone/releases/latest) · [全部发行版](https://gitee.com/ydybxpy/xpy-keystone/releases) · [问题与需求](https://gitee.com/ydybxpy/xpy-keystone/issues)
 
 ## 功能
 
-- Keybox 安装、切换、校验、备份、吊销检测
-- RSA / EC 证书链、有效期、序列号、签发者查看
-- PIF 机型伪装：Build、Props、Vending 分项控制
+### 认证与证书
+
+- Keybox 安装、切换、回滚、完整性校验与吊销状态检测
+- RSA / EC 证书链解析：叶证书、中间证书、有效期、序列号、Subject / Issuer
+- RKP 状态查询、修复与签发
+- KeyMint、Keystore2、注入器、TEE、StrongBox、SELinux 诊断
+
+### 身份与应用
+
 - SOTER 本地身份：多身份、按应用绑定、CPU-ID 覆盖
-- 应用作用域：按应用、按 Android 用户管理
-- 安全补丁同步：XP 云、Google 公告、按应用补丁
-- KeyMint、Keystore2、注入器、TEE、SELinux 诊断
-- 管理器原生更新、公告、诊断包导出
+- 按 Android 用户维度管理作用域
+- 应用作用域与 SOTER 绑定解耦，支持批量操作
+- PIF：Build、system properties、Vending 分项控制
+- 安全补丁同步：XP 云、Google 安全公告、按应用补丁
+
+### 系统与维护
+
+- 常驻公告与公告弹窗
+- 模块描述状态指示
+- 诊断包导出
+- Magisk / KernelSU / APatch 管理器原生更新
 
 ## 环境要求
 
-- Android 12 及以上
-- 已解锁 Bootloader 并获取 Root
-- KernelSU 或 Magisk
-- 建议 arm64 设备
+| 项目 | 要求 |
+| --- | --- |
+| Android | 12 及以上 |
+| 架构 | arm64 |
+| Root | KernelSU 或 Magisk |
+| 模块管理器 | 支持 Magisk 模块格式 |
+| 网络 | 云端同步功能需要可访问更新服务 |
 
-不同机型、内核和系统版本差异较大，不保证所有功能可用。
+不同机型、内核、ROM 和 Root 方案存在差异，部分功能可能不可用。
 
-## 安装与升级
+## 安装
 
 1. 从 [Releases](https://gitee.com/ydybxpy/xpy-keystone/releases/latest) 下载最新模块 zip。
 2. 在 KernelSU / Magisk 中安装。
 3. 重启设备。
 4. 打开模块 WebUI，按提示完成初始化。
 
-升级模块后建议重启一次。
+升级模块后建议重启一次，确保后台服务与挂载状态更新。
 
-## 使用提醒
+## 更新
 
-- Keybox 请使用合法来源，不要购买或传播来源不明的证书。
-- RKP 修复/签发有风险，仅部分设备支持；结果不确定时不要反复重试。
-- 清除 GMS 缓存只用于刷新 Play 商店/GMS 状态，不保证解决设备认证问题。
-- 修改认证相关配置可能影响银行、支付、OTA 和部分应用，请先备份。
-- 本项目不保证 Play Integrity、银行或支付应用一定通过认证。
+模块不再内置下载、校验和安装更新，更新由模块管理器负责：
+
+- 管理器读取模块的更新清单，检测到更高版本后在模块条目显示更新入口。
+- 管理器不支持原生更新时，请手动下载 Release 包安装。
+- 更新前建议备份当前配置与 Keybox。
 
 ## 常见问题
 
-**首页显示横杠或没有数据？**  
-确认模块版本是 5.11 及以上，安装后重启一次，再打开 WebUI。
+**首页字段显示横杠或为空？**  
+确认模块已正确安装并重启，再打开 WebUI。首次初始化完成前部分字段为空是正常现象。
 
-**更新后提示“正在清理更新”？**  
-新版本第一次打开会清理一次，之后同一版本不会重复弹出。
+**管理器没有显示更新按钮？**  
+确认当前版本低于最新版本，且管理器支持模块原生更新；否则请手动到 Releases 下载。
 
-**能保证设备认证通过吗？**  
-不能。结果取决于设备、ROM、Keybox、Google 服务端策略和 PIF 配置。
+**云端状态显示未连接？**  
+检查设备网络能否访问更新服务，以及模块版本是否为当前版本。必要时切换网络后重新打开 WebUI。
+
+**可以保证 Play Integrity 通过吗？**  
+不能。结果取决于设备、ROM、Keybox、PIF 配置及 Google 服务端策略。
 
 ## 反馈
 
-请到 [Issues](https://gitee.com/ydybxpy/xpy-keystone/issues) 提交，尽量附上：
+提交前请先搜索已有 Issue，避免重复。
 
-- 手机型号、Android 版本、ROM
-- Root 方案和版本
+请到 [Issues](https://gitee.com/ydybxpy/xpy-keystone/issues) 提交，并尽量提供：
+
+- 设备型号、Android 版本、ROM
+- Root 方案与版本
 - 模块版本
-- 问题现象、复现步骤
+- 问题现象、复现步骤、预期结果
 - 已脱敏的截图或诊断包
 
-请勿公开账号、证书私钥、设备序列号等敏感信息。
+请勿公开账号、Keybox 私钥、设备序列号等敏感信息。
 
-详细公告：酷安搜索「XPY Keystone」
-
-## 免责声明
+## 安全与免责声明
 
 本项目仅供个人设备调试、学习与研究使用。
 
-使用者自行承担安装、使用或修改本模块产生的一切后果，包括设备无法开机、数据丢失、OTA 失败、银行/支付应用不可用、账号风控等。
+使用本模块可能修改系统认证相关配置，可能导致设备无法通过 Play Integrity、银行或支付应用不可用、OTA 失败、系统不稳定或数据丢失。使用者应自行承担相关风险。
 
-**禁止用于欺诈、绕过付费、侵犯他人权益或其他违法用途。**
+禁止将本项目用于欺诈、绕过付费、侵犯他人权益或其他违法用途。
 
 ## 版权
 
-本仓库仅发布编译后的模块安装包，不提供源代码。
+本仓库仅分发编译后的模块产物，不提供源代码。
 
 未经作者许可，禁止修改后发布、重新打包分发、商业使用或去除作者信息后传播。
 
