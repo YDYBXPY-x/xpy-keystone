@@ -15,7 +15,7 @@ Android Root 环境下的 KeyMint / Keybox 管理与设备认证辅助模块。
 - 应用作用域：按应用、按 Android 用户管理
 - 安全补丁同步：XP 云、Google 公告、按应用补丁
 - KeyMint、Keystore2、注入器、TEE、SELinux 诊断
-- 模块内检查更新、公告、诊断包导出
+- 管理器原生更新、公告、诊断包导出
 
 ## 环境要求
 
