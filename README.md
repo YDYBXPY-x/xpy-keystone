@@ -4,7 +4,7 @@ Android Root 环境下的 KeyMint / Keybox 管理与设备认证辅助模块。
 
 通过 WebUI 管理 Keybox、证书、机型伪装、SOTER 身份、应用作用域、安全补丁和设备诊断。
 
-[下载最新版](../../releases/latest) · [提交问题或需求](../../issues) · [查看更新公告](../../releases)
+[下载最新版](https://gitee.com/ydybxpy/xpy-keystone/releases/latest) · [提交问题或需求](https://gitee.com/ydybxpy/xpy-keystone/issues) · [查看更新公告](https://gitee.com/ydybxpy/xpy-keystone/releases)
 
 ## 功能
 
@@ -28,7 +28,7 @@ Android Root 环境下的 KeyMint / Keybox 管理与设备认证辅助模块。
 
 ## 安装与升级
 
-1. 从 [Releases](../../releases/latest) 下载最新模块 zip。
+1. 从 [Releases](https://gitee.com/ydybxpy/xpy-keystone/releases/latest) 下载最新模块 zip。
 2. 在 KernelSU / Magisk 中安装。
 3. 重启设备。
 4. 打开模块 WebUI，按提示完成初始化。
@@ -56,7 +56,7 @@ Android Root 环境下的 KeyMint / Keybox 管理与设备认证辅助模块。
 
 ## 反馈
 
-请到 [Issues](../../issues) 提交，尽量附上：
+请到 [Issues](https://gitee.com/ydybxpy/xpy-keystone/issues) 提交，尽量附上：
 
 - 手机型号、Android 版本、ROM
 - Root 方案和版本
