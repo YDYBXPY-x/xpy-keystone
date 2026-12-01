@@ -1,6 +1,6 @@
 {
-  "version": "beta-v6.4",
-  "versionCode": 6400,
-  "zipUrl": "https://gitee.com/ydybxpy/xpy-keystone/releases/download/beta-v6.4/XPY-Keystone-beta-v6.4.zip",
+  "version": "beta-v6.5",
+  "versionCode": 6500,
+  "zipUrl": "https://gitee.com/ydybxpy/xpy-keystone/releases/download/beta-v6.5/XPY-Keystone-beta-v6.5.zip",
   "changelog": "https://gitee.com/ydybxpy/xpy-keystone/raw/master/CHANGELOG.txt"
 }
