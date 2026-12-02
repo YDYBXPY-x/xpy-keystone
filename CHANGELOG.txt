@@ -34,4 +34,13 @@
 
 ## 版本
 
-- beta-v7.3 / 7300
+- beta-v7.3 / 7301
+
+## 密钥备份与卸载清理
+
+- “完整密钥备份”改为仅写入应用私有目录，目录权限 0700、文件权限 0600，并在创建时使用 umask 077。
+- 备份包含 Keybox、config.toml、injector.toml 与 keymint.dat，最多保留 10 份。
+- 移除共享存储备份路径，避免具备广泛存储权限的应用读取密钥材料。
+- 卸载脚本不再依赖 KSU 环境变量，Magisk、KernelSU、APatch 均执行清理。
+- 卸载时停止相关 daemon，并删除 /data/adb/xpy_keybox、/data/adb/omk、/data/misc/keystore/omk 及模块生成的本地备份。
+
