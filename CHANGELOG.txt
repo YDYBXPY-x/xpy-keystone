@@ -1,4 +1,4 @@
-# beta-v8.2 更新日志
+# beta-v8.3 更新日志
 
 - 修复 QQ 已绑定但模块仍提示未绑定：服务器 /report 恢复返回 bound、qq、short_id。
 - 从 QQ 返回 WebUI 后自动重新上报并刷新绑定状态。
