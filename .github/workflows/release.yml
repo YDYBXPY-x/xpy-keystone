@@ -1,0 +1,90 @@
+name: Publish release to Gitee and GitHub
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag, for example beta-v9.14
+        required: true
+        type: string
+      asset_url:
+        description: Public HTTPS URL of the exact module ZIP
+        required: true
+        type: string
+      changelog:
+        description: Release notes in Markdown
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and verify release asset
+        env:
+          ASSET_URL: ${{ inputs.asset_url }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          python - <<'PY'
+          import os
+          import urllib.request
+          from urllib.parse import urlparse
+          version = os.environ['VERSION']
+          allowed = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-'
+          if not version or any(char not in allowed for char in version):
+              raise SystemExit('version contains unsupported characters')
+          url = os.environ['ASSET_URL']
+          if urlparse(url).scheme != 'https':
+              raise SystemExit('asset_url must use HTTPS')
+          req = urllib.request.Request(url, headers={'User-Agent': 'XPY-Keystone-release'})
+          filename = f"XPY-Keystone-{version}.zip"
+          with urllib.request.urlopen(req, timeout=90) as response, open(filename, 'wb') as out:
+              out.write(response.read())
+          data = open(filename, 'rb').read()
+          if not data.startswith(bytes((0x50, 0x4b, 0x03, 0x04))):
+              raise SystemExit('downloaded asset is not a ZIP archive')
+          PY
+          ZIP_NAME="XPY-Keystone-${VERSION}.zip"
+          sha256sum "$ZIP_NAME" > "$ZIP_NAME.sha256"
+      - name: Create or update GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          NOTES: ${{ inputs.changelog }}
+        run: |
+          ZIP_NAME="XPY-Keystone-${VERSION}.zip"
+          printf '%s\n' "$NOTES" > release-notes.md
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            mkdir -p existing-release
+            gh release download "$VERSION" --pattern "$ZIP_NAME" --dir existing-release || true
+            if [ -f "existing-release/$ZIP_NAME" ]; then
+              EXISTING_SHA=$(sha256sum "existing-release/$ZIP_NAME" | cut -d' ' -f1)
+              CURRENT_SHA=$(sha256sum "$ZIP_NAME" | cut -d' ' -f1)
+              [ "$EXISTING_SHA" = "$CURRENT_SHA" ] || {
+                echo 'Existing GitHub release asset differs'
+                exit 1
+              }
+              gh release upload "$VERSION" "$ZIP_NAME.sha256" --clobber
+            else
+              gh release upload "$VERSION" "$ZIP_NAME" "$ZIP_NAME.sha256" --clobber
+            fi
+            gh release edit "$VERSION" --title "$VERSION" --notes-file release-notes.md
+          else
+            gh release create "$VERSION" "$ZIP_NAME" "$ZIP_NAME.sha256" \
+              --title "$VERSION" --notes-file release-notes.md
+          fi
+      - name: Publish same asset to Gitee
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          VERSION: ${{ inputs.version }}
+          NOTES: ${{ inputs.changelog }}
+          ZIP_PATH: XPY-Keystone-${{ inputs.version }}.zip
+          SHA_PATH: XPY-Keystone-${{ inputs.version }}.zip.sha256
+        run: python tools/publish_release.py

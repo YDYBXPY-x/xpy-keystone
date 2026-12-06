@@ -1,0 +1,42 @@
+name: XPY Keystone 问题反馈
+
+description: 提交已脱敏的使用问题或故障
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先阅读用户帮助文档，并搜索已有 Issue。
+        请移除账号、Keybox 私钥、设备序列号和其他敏感信息。
+  - type: input
+    id: module-version
+    attributes:
+      label: 模块版本
+      placeholder: beta-v9.14
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备型号与 Android 版本
+    validations:
+      required: true
+  - type: input
+    id: root
+    attributes:
+      label: Root 方案与版本
+      placeholder: KernelSU / Magisk / APatch
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题描述
+      description: 请描述现象、复现步骤、预期结果和实际结果。
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏日志或截图
+      description: 请先移除私钥、账号、设备序列号等信息。

@@ -6,7 +6,7 @@
 
 > 本仓库仅发布编译后的模块安装包、版本说明和问题跟踪，不提供源代码。
 
-[下载最新版](https://gitee.com/ydybxpy/xpy-keystone/releases/latest) · [全部发行版](https://gitee.com/ydybxpy/xpy-keystone/releases) · [问题与需求](https://gitee.com/ydybxpy/xpy-keystone/issues)
+[用户帮助文档](https://ydybxpy-x.github.io/xpy-keystone/) · [GitHub 主站与最新版](https://github.com/YDYBXPY-x/xpy-keystone/releases/latest) · [Gitee 国内下载镜像](https://gitee.com/ydybxpy/xpy-keystone/releases/latest) · [GitHub 问题反馈](https://github.com/YDYBXPY-x/xpy-keystone/issues)
 
 ## 功能
 
@@ -46,7 +46,7 @@
 
 ## 安装
 
-1. 从 [Releases](https://gitee.com/ydybxpy/xpy-keystone/releases/latest) 下载最新模块 zip。
+1. 模块内更新仍由 `update.json` 指向 Gitee，优先使用 Gitee 国内下载镜像；也可以从 [GitHub Releases](https://github.com/YDYBXPY-x/xpy-keystone/releases/latest) 获取主站版本。
 2. 在 KernelSU / Magisk 中安装。
 3. 重启设备。
 4. 打开模块 WebUI，按提示完成初始化。
@@ -55,7 +55,7 @@
 
 ## 更新
 
-模块不再内置下载、校验和安装更新，更新由模块管理器负责：
+模块不再内置下载、校验和安装更新，更新由模块管理器负责；模块内更新清单继续使用 Gitee 地址：
 
 - 管理器读取模块的更新清单，检测到更高版本后在模块条目显示更新入口。
 - 管理器不支持原生更新时，请手动下载 Release 包安装。
@@ -80,9 +80,11 @@
 
 ## 反馈
 
+使用说明和常见问题请先查看[用户帮助文档](https://ydybxpy-x.github.io/xpy-keystone/)。
+
 提交前请先搜索已有 Issue，避免重复。
 
-请到 [Issues](https://gitee.com/ydybxpy/xpy-keystone/issues) 提交，并尽量提供：
+请到 [GitHub Issues](https://github.com/YDYBXPY-x/xpy-keystone/issues) 或 [Gitee Issues](https://gitee.com/ydybxpy/xpy-keystone/issues) 提交，并尽量提供：
 
 - 设备型号、Android 版本、ROM
 - Root 方案与版本
