@@ -1,23 +1,30 @@
 name: Publish release to Gitee and GitHub
 
 on:
+  push:
+    tags:
+      - 'X*'
   workflow_dispatch:
     inputs:
       version:
-        description: Release tag, for example beta-v9.14
-        required: true
+        description: Release tag, for example X1.0
+        required: false
         type: string
       asset_url:
-        description: Public HTTPS URL of the exact module ZIP
-        required: true
+        description: Optional public HTTPS URL of the exact module ZIP
+        required: false
         type: string
       changelog:
-        description: Release notes in Markdown
-        required: true
+        description: Optional release notes in Markdown; CHANGELOG.txt is used when empty
+        required: false
         type: string
 
 permissions:
   contents: write
+
+env:
+  VERSION: ${{ inputs.version || github.ref_name }}
+  ZIP_NAME: XPY-Keystone X1.0.zip
 
 jobs:
   publish:
@@ -27,40 +34,39 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Download and verify release asset
+      - name: Verify or download exact release asset
         env:
           ASSET_URL: ${{ inputs.asset_url }}
-          VERSION: ${{ inputs.version }}
         run: |
           python - <<'PY'
           import os
           import urllib.request
           from urllib.parse import urlparse
-          version = os.environ['VERSION']
-          allowed = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-'
-          if not version or any(char not in allowed for char in version):
-              raise SystemExit('version contains unsupported characters')
-          url = os.environ['ASSET_URL']
-          if urlparse(url).scheme != 'https':
-              raise SystemExit('asset_url must use HTTPS')
-          req = urllib.request.Request(url, headers={'User-Agent': 'XPY-Keystone-release'})
-          filename = f"XPY-Keystone-{version}.zip"
-          with urllib.request.urlopen(req, timeout=90) as response, open(filename, 'wb') as out:
-              out.write(response.read())
+          filename = os.environ['ZIP_NAME']
+          url = os.environ.get('ASSET_URL', '').strip()
+          if url:
+              if urlparse(url).scheme != 'https':
+                  raise SystemExit('asset_url must use HTTPS')
+              req = urllib.request.Request(url, headers={'User-Agent': 'XPY-Keystone-release'})
+              with urllib.request.urlopen(req, timeout=90) as response, open(filename, 'wb') as out:
+                  out.write(response.read())
+          if not os.path.isfile(filename):
+              raise SystemExit(f'missing release asset: {filename}')
           data = open(filename, 'rb').read()
           if not data.startswith(bytes((0x50, 0x4b, 0x03, 0x04))):
-              raise SystemExit('downloaded asset is not a ZIP archive')
+              raise SystemExit('release asset is not a ZIP archive')
           PY
-          ZIP_NAME="XPY-Keystone-${VERSION}.zip"
           sha256sum "$ZIP_NAME" > "$ZIP_NAME.sha256"
       - name: Create or update GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
-          NOTES: ${{ inputs.changelog }}
+          NOTES_INPUT: ${{ inputs.changelog }}
         run: |
-          ZIP_NAME="XPY-Keystone-${VERSION}.zip"
-          printf '%s\n' "$NOTES" > release-notes.md
+          if [ -n "$NOTES_INPUT" ]; then
+            printf '%s\n' "$NOTES_INPUT" > release-notes.md
+          else
+            cp CHANGELOG.txt release-notes.md
+          fi
           if gh release view "$VERSION" >/dev/null 2>&1; then
             mkdir -p existing-release
             gh release download "$VERSION" --pattern "$ZIP_NAME" --dir existing-release || true
@@ -80,11 +86,16 @@ jobs:
             gh release create "$VERSION" "$ZIP_NAME" "$ZIP_NAME.sha256" \
               --title "$VERSION" --notes-file release-notes.md
           fi
-      - name: Publish same asset to Gitee
+      - name: Publish exact asset to Gitee
         env:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
-          VERSION: ${{ inputs.version }}
-          NOTES: ${{ inputs.changelog }}
-          ZIP_PATH: XPY-Keystone-${{ inputs.version }}.zip
-          SHA_PATH: XPY-Keystone-${{ inputs.version }}.zip.sha256
-        run: python tools/publish_release.py
+          NOTES_INPUT: ${{ inputs.changelog }}
+          ZIP_PATH: XPY-Keystone X1.0.zip
+          SHA_PATH: XPY-Keystone X1.0.zip.sha256
+        run: |
+          if [ -n "$NOTES_INPUT" ]; then
+            export NOTES="$NOTES_INPUT"
+          else
+            export NOTES="$(cat CHANGELOG.txt)"
+          fi
+          python tools/publish_release.py
