@@ -1,25 +1,53 @@
-# Release 发布说明
+# Release 发布与镜像同步
 
-GitHub 是 XPY Keystone 的主力站，Gitee 是国内下载镜像。GitHub Actions 的 `Publish release to Gitee and GitHub` 工作流按“GitHub 主发布 → Gitee 同步镜像”的顺序，把同一个 ZIP 发布到两个平台。模块内 `update.json` 保持指向 Gitee，不切换下载入口。
+## 发布原则
 
-## 使用条件
+- GitHub 是项目主站和主 Release 源。
+- Gitee 是国内下载镜像，发布 GitHub 后同步相同安装包。
+- 模块内 `update.json` 的 Gitee `zipUrl` 与 `changelog` 保持不变。
+- 同一版本的 GitHub 与 Gitee Release 必须使用完全相同的 ZIP，并核对 SHA-256。
 
-在 GitHub 仓库的 Actions secrets 中添加：
+## 发布前检查
 
-- `GITEE_TOKEN`：有权创建 Release 和上传附件的 Gitee 令牌。
+1. 确认版本号、版本说明和安装包文件名一致。
+2. 确认 ZIP 可解压且为完整模块包。
+3. 在本地计算 SHA-256，并与构建记录核对。
+4. 检查 `update.json` 仍指向 Gitee 的更新地址。
+5. 准备最终版 changelog；不要在两平台分别手写不同内容。
 
-工作流使用 GitHub 自带的 `GITHUB_TOKEN` 发布 GitHub Release，不需要把 GitHub 私钥写入仓库。
+## 使用 GitHub Actions
 
-## 发布参数
+仓库需配置 Gitee Actions Secret：
 
-手动运行工作流时填写：
+- `GITEE_TOKEN`：可在 `ydybxpy/xpy-keystone` 创建 Release、上传附件的 Gitee 访问令牌。
 
-- `version`：例如 `beta-v9.14`。
-- `asset_url`：本次确切 ZIP 的 HTTPS 地址。
-- `changelog`：发布说明。
+工作流使用 GitHub 自带的 `GITHUB_TOKEN` 操作 GitHub Release，不需要把 SSH 私钥放进仓库。
 
-工作流会下载同一个 ZIP，计算 SHA-256，生成 `.sha256` 附件，再上传至 GitHub 和 Gitee。Gitee 上传脚本不会把令牌写入日志或发布说明。
+在 Actions 中运行 **Publish release to Gitee and GitHub**，填写：
 
-## Pages
+- `version`：Release 标签，例如 `beta-v9.14`。
+- `asset_url`：本次最终 ZIP 的公开 HTTPS 下载地址。
+- `changelog`：同一份发布说明。
 
-启用仓库 Settings → Pages → Source: GitHub Actions。推送 `docs/` 或文档构建配置后，Pages 工作流会自动构建并部署。
+工作流会下载 ZIP、验证文件头、计算 SHA-256，先创建或更新 GitHub 主 Release，再调用脚本同步 Gitee。若同版本 GitHub ZIP 已存在，工作流会比较 SHA-256；内容不一致时停止，避免覆盖成不同包。Gitee 脚本也会检查现有附件哈希。
+
+## 发布后核对
+
+1. GitHub Release 存在目标版本，ZIP 和 `.sha256` 附件可下载。
+2. Gitee 同版本 Release 存在相同 ZIP 与校验文件。
+3. 两端 ZIP 的 SHA-256 完全相同。
+4. 模块内 `update.json` 仍指向 Gitee。
+5. 在国内网络环境下检查 Gitee 下载链路可访问。
+
+如果工作流在 GitHub 成功、Gitee 失败，先查看 Gitee token 与上传日志，再重跑同一版本；脚本会检查已存在附件，避免无声同步不同内容。
+
+## 文档站
+
+文档由 `docs/` 中的 VitePress 页面生成。修改文档后，GitHub Pages 工作流自动构建和部署；本地可先运行：
+
+```sh
+npm ci
+npm run docs:build
+```
+
+部署完成后验证站点首页和本次修改的页面路由。

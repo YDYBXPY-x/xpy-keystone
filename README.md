@@ -1,112 +1,89 @@
 # XPY Keystone
 
-面向 Android Root 环境的 KeyMint / Keybox 管理与设备认证辅助模块。
+> **项目主站：GitHub** · **国内下载镜像：Gitee** · **模块内更新：继续使用 Gitee**
 
-通过 WebUI 集中管理 Keybox、证书、SOTER 身份、应用作用域、PIF 机型伪装、安全补丁与系统诊断。
+XPY Keystone 是面向 Android Root 设备的 KeyMint / Keybox 管理与设备认证辅助模块。它通过 WebUI 提供证书状态查看、Keybox 管理、SOTER 身份与应用作用域设置，以及系统诊断等功能。
 
-> 本仓库仅发布编译后的模块安装包、版本说明和问题跟踪，不提供源代码。
+<div align="center">
 
-[用户帮助文档](https://ydybxpy-x.github.io/xpy-keystone/) · [GitHub 主站与最新版](https://github.com/YDYBXPY-x/xpy-keystone/releases/latest) · [Gitee 国内下载镜像](https://gitee.com/ydybxpy/xpy-keystone/releases/latest) · [GitHub 问题反馈](https://github.com/YDYBXPY-x/xpy-keystone/issues)
+[用户手册](https://ydybxpy-x.github.io/xpy-keystone/) · [GitHub 项目主站](https://github.com/YDYBXPY-x/xpy-keystone) · [GitHub 主 Release](https://github.com/YDYBXPY-x/xpy-keystone/releases) · [Gitee 国内下载镜像](https://gitee.com/ydybxpy/xpy-keystone/releases) · [项目说明与反馈](https://ydybxpy-x.github.io/xpy-keystone/about)
 
-## 功能
+</div>
 
-### 认证与证书
+## 按你的目的开始
 
-- Keybox 安装、切换、回滚、完整性校验与吊销状态检测
-- RSA / EC 证书链解析：叶证书、中间证书、有效期、序列号、Subject / Issuer
-- RKP 状态查询、修复与签发
-- KeyMint、Keystore2、注入器、TEE、StrongBox、SELinux 诊断
-
-### 身份与应用
-
-- SOTER 本地身份：多身份、按应用绑定、CPU-ID 覆盖
-- 按 Android 用户维度管理作用域
-- 应用作用域与 SOTER 绑定解耦，支持批量操作
-- PIF：Build、system properties、Vending 分项控制
-- 安全补丁同步：XP 云、Google 安全公告、按应用补丁
-
-### 系统与维护
-
-- 常驻公告与公告弹窗
-- 模块描述状态指示
-- 诊断包导出
-- 完整性检测、KeyMint / Attestation Key 与 SOTER 故障排查指南
-- Magisk / KernelSU / APatch 管理器原生更新
-
-## 环境要求
-
-| 项目 | 要求 |
+| 目标 | 建议入口 |
 | --- | --- |
-| Android | 12 及以上 |
-| 架构 | arm64 |
-| Root | KernelSU 或 Magisk |
-| 模块管理器 | 支持 Magisk 模块格式 |
-| 网络 | 云端同步功能需要可访问更新服务 |
+| 首次安装或升级 | [安装与更新指南](https://ydybxpy-x.github.io/xpy-keystone/guide/installation) |
+| 第一次打开 WebUI | [首次启动检查](https://ydybxpy-x.github.io/xpy-keystone/guide/first-run) |
+| 检查或同步 Keybox | [证书与 Keybox 指南](https://ydybxpy-x.github.io/xpy-keystone/guide/keybox) |
+| 设置目标应用 | [应用作用域指南](https://ydybxpy-x.github.io/xpy-keystone/guide/app-scope) |
+| 备份或恢复 | [备份与恢复指南](https://ydybxpy-x.github.io/xpy-keystone/guide/backup) |
+| Integrity、Attestation Key 或 SOTER 报错 | [认证故障排查](https://ydybxpy-x.github.io/xpy-keystone/troubleshooting/integrity-and-soter) |
+| 其他问题 | [FAQ](https://ydybxpy-x.github.io/xpy-keystone/faq/) · [故障排查索引](https://ydybxpy-x.github.io/xpy-keystone/troubleshooting/) |
 
-不同机型、内核、ROM 和 Root 方案存在差异，部分功能可能不可用。
+## 项目能做什么
 
-## 安装
+### Keybox 与认证状态
 
-1. 模块内更新仍由 `update.json` 指向 Gitee，优先使用 Gitee 国内下载镜像；也可以从 [GitHub Releases](https://github.com/YDYBXPY-x/xpy-keystone/releases/latest) 获取主站版本。
-2. 在 KernelSU / Magisk 中安装。
-3. 重启设备。
-4. 打开模块 WebUI，按提示完成初始化。
+- 查看当前证书与 Keybox 状态，并通过 WebUI 执行模块支持的同步、切换和回滚操作。
+- 查看证书链相关信息与有效期；具体字段以安装版本和设备实现为准。
+- 查看 RKP、KeyMint、Keystore2、TEE / StrongBox 等状态与诊断信息。
 
-升级模块后建议重启一次，确保后台服务与挂载状态更新。
+### 应用身份与作用域
 
-## 更新
+- 管理应用作用域与 SOTER 身份绑定。
+- 按 Android 用户管理目标应用。
+- 对支持的应用逐项调整配置并复测，减少批量改动带来的定位困难。
 
-模块不再内置下载、校验和安装更新，更新由模块管理器负责；模块内更新清单继续使用 Gitee 地址：
+### 系统维护
 
-- 管理器读取模块的更新清单，检测到更高版本后在模块条目显示更新入口。
-- 管理器不支持原生更新时，请手动下载 Release 包安装。
-- 更新前建议备份当前配置与 Keybox。
+- 查看模块状态和云端连接状态。
+- 导出脱敏诊断信息，辅助定位设备、系统或应用侧问题。
+- 使用模块管理器执行模块安装和更新。
 
-## 常见问题
+## 下载与更新：平台分工
 
-**首页字段显示横杠或为空？**  
-确认模块已正确安装并重启，再打开 WebUI。首次初始化完成前部分字段为空是正常现象。
+| 用途 | 平台 | 说明 |
+| --- | --- | --- |
+| 项目主页、Issue、文档、主 Release | [GitHub](https://github.com/YDYBXPY-x/xpy-keystone) | 项目主站和版本发布源 |
+| 国内手动下载 | [Gitee Releases](https://gitee.com/ydybxpy/xpy-keystone/releases) | 同步 GitHub 的同版本安装包，便于国内下载 |
+| 模块内更新 | Gitee | `update.json` 的下载地址和 changelog 地址保持指向 Gitee |
 
-**安装时提示 `No content provider: content://...`？**  
-不是模块包损坏。把 zip 复制到 `/sdcard/Download`，在管理器里选择“从存储安装”并直接选本地文件，不要用 MT 管理器的“打开方式/分享”把 `content://` 地址传给管理器。
+每次双端发布应使用同一个 ZIP，并核对两端的 SHA-256。若下载不稳定，优先使用 Gitee 镜像；需要确认主发布记录时查看 GitHub Release。
 
-**管理器没有显示更新按钮？**  
-确认当前版本低于最新版本，且管理器支持模块原生更新；否则请手动到 Releases 下载。
+## 安装与更新
 
-**云端状态显示未连接？**  
-检查设备网络能否访问更新服务，以及模块版本是否为当前版本。必要时切换网络后重新打开 WebUI。
+### 首次安装
 
-**可以保证 Play Integrity 通过吗？**  
-不能。结果取决于设备、ROM、Keybox、PIF 配置及 Google 服务端策略。
+1. 阅读当前版本 Release 说明，确认设备满足其中的系统与架构要求。
+2. 日常下载优先使用 [Gitee 国内镜像](https://gitee.com/ydybxpy/xpy-keystone/releases/latest)；也可从 [GitHub 主 Release](https://github.com/YDYBXPY-x/xpy-keystone/releases/latest) 获取。
+3. 在 KernelSU / Magisk 等兼容管理器中选择本地 ZIP 安装，并按提示重启。
+4. 打开 WebUI，等待首次初始化结束，再检查状态。
 
-## 反馈
+### 已安装模块的更新
 
-使用说明和常见问题请先查看[用户帮助文档](https://ydybxpy-x.github.io/xpy-keystone/)。
+模块内更新清单继续使用 Gitee 地址。管理器显示更新入口时，按管理器流程操作；没有更新入口时，从 Gitee Release 下载 ZIP，再通过管理器安装。升级前建议备份配置；含 Keybox 的备份须留在受控的本机位置。
 
-提交前请先搜索已有 Issue，避免重复。
+完整步骤见[安装与更新指南](https://ydybxpy-x.github.io/xpy-keystone/guide/installation)。
 
-请到 [GitHub Issues](https://github.com/YDYBXPY-x/xpy-keystone/issues) 或 [Gitee Issues](https://gitee.com/ydybxpy/xpy-keystone/issues) 提交，并尽量提供：
+## 排查原则
 
-- 设备型号、Android 版本、ROM
-- Root 方案与版本
-- 模块版本
-- 问题现象、复现步骤、预期结果
-- 已脱敏的截图或诊断包
+1. 先记录**完整错误、发生时间、模块版本和影响范围**。
+2. 先查看 WebUI 状态和诊断，再判断问题属于模块、设备系统、测试应用还是服务端判定。
+3. 一次只改一个配置，操作后立即复测；无法确认效果时先回滚。
+4. 不因单条检测输出清除 KeyMint 持久状态，不公开上传私钥或完整备份。
+5. 按[故障排查索引](https://ydybxpy-x.github.io/xpy-keystone/troubleshooting/)逐项检查，仍需帮助时再提交 Issue。
 
-请勿公开账号、Keybox 私钥、设备序列号等敏感信息。
+## 反馈与协作
 
-## 安全与免责声明
+- 功能、Bug 和使用问题：优先提交 [GitHub Issues](https://github.com/YDYBXPY-x/xpy-keystone/issues)。
+- 访问 GitHub 不便时，可使用 [Gitee Issues](https://gitee.com/ydybxpy/xpy-keystone/issues)。
+- 反馈内容建议包含设备型号、Android / ROM、Root 方案、模块版本、复现步骤、预期与实际结果，以及已脱敏的诊断材料。
+- 发布、文档源与工作流以 GitHub 主站为准；Gitee 用于同步镜像和国内下载。
 
-本项目仅供个人设备调试、学习与研究使用。
+**隐私提醒：**公开提交前移除账号、Keybox 私钥、设备序列号、访问令牌和其他个人信息。不要把完整 Keybox 或密钥状态备份上传到 Issue、群聊或网盘。
 
-使用本模块可能修改系统认证相关配置，可能导致设备无法通过 Play Integrity、银行或支付应用不可用、OTA 失败、系统不稳定或数据丢失。使用者应自行承担相关风险。
+## 范围与说明
 
-禁止将本项目用于欺诈、绕过付费、侵犯他人权益或其他违法用途。
-
-## 版权
-
-本仓库仅分发编译后的模块产物，不提供源代码。
-
-未经作者许可，禁止修改后发布、重新打包分发、商业使用或去除作者信息后传播。
-
-All rights reserved.
+本项目仅发布编译后的模块产物、文档和版本说明，不在此仓库发布模块源代码。文档用于说明通用操作路径；不同版本的界面名称可能略有差异，请以设备当前 WebUI 和对应 Release 说明为准。文档更新时间以页面显示为准。

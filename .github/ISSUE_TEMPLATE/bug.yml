@@ -1,42 +1,61 @@
 name: XPY Keystone 问题反馈
 
-description: 提交已脱敏的使用问题或故障
+description: 按环境、现象、复现、验证结果提交问题
 labels: []
 body:
   - type: markdown
     attributes:
       value: |
-        提交前请先阅读用户帮助文档，并搜索已有 Issue。
-        请移除账号、Keybox 私钥、设备序列号和其他敏感信息。
+        提交前请先阅读用户手册与故障排查索引，并搜索已有 Issue。
+        请勿上传 Keybox、私钥、访问令牌、账号或设备序列号。
   - type: input
     id: module-version
     attributes:
       label: 模块版本
-      placeholder: beta-v9.14
+      placeholder: 例如 beta-v9.14
     validations:
       required: true
   - type: input
-    id: device
+    id: device-android
     attributes:
       label: 设备型号与 Android 版本
     validations:
       required: true
   - type: input
-    id: root
+    id: rom-root
     attributes:
-      label: Root 方案与版本
+      label: ROM 与 Root 方案/版本
       placeholder: KernelSU / Magisk / APatch
     validations:
       required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: 相关应用名称、版本与安装来源（无关时可留空）
   - type: textarea
     id: problem
     attributes:
-      label: 问题描述
-      description: 请描述现象、复现步骤、预期结果和实际结果。
+      label: 现象与完整报错
+      description: 请说明发生时间、影响单个还是多个应用，以及预期与实际结果。
     validations:
       required: true
   - type: textarea
-    id: logs
+    id: reproduce
     attributes:
-      label: 脱敏日志或截图
-      description: 请先移除私钥、账号、设备序列号等信息。
+      label: 复现步骤
+      placeholder: |
+        1. 操作前状态
+        2. 执行的操作
+        3. 出现的结果
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: 已做检查及每一步结果
+      description: 一次写一项操作和结果；如有回滚，请说明。
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: 脱敏截图或诊断信息
+      description: 上传前确认已移除账号、令牌、私钥和设备序列号。
