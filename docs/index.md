@@ -12,6 +12,7 @@ XPY Keystone 是面向 Android Root 环境的 KeyMint / Keybox 管理与设备�
 | 管理应用作用域 | [应用作用域](/guide/app-scope) |
 | 备份或恢复配置 | [备份与恢复](/guide/backup) |
 | 查找错误原因 | [故障排查索引](/troubleshooting/) |
+| 完整性、Attestation Key 或 SOTER 报错 | [认证与应用检测排查](/troubleshooting/integrity-and-soter) |
 
 ## 项目入口
 

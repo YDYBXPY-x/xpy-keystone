@@ -28,7 +28,8 @@ export default defineConfig({
       ] },
       { text: '问题排查', items: [
         { text: '常见问题', link: '/faq/' },
-        { text: '故障排查索引', link: '/troubleshooting/' }
+        { text: '故障排查索引', link: '/troubleshooting/' },
+        { text: '认证、KeyMint 与 SOTER', link: '/troubleshooting/integrity-and-soter' }
       ] }
     ],
     search: {

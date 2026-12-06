@@ -14,6 +14,7 @@
 - [证书与 Keybox](/guide/keybox)
 - [应用作用域](/guide/app-scope)
 - [备份与恢复](/guide/backup)
+- [认证、KeyMint 与 SOTER 故障排查](./integrity-and-soter)
 - [常见问题](/faq/)
 
 ## 数据保护

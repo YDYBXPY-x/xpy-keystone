@@ -30,6 +30,7 @@
 - 常驻公告与公告弹窗
 - 模块描述状态指示
 - 诊断包导出
+- 完整性检测、KeyMint / Attestation Key 与 SOTER 故障排查指南
 - Magisk / KernelSU / APatch 管理器原生更新
 
 ## 环境要求
