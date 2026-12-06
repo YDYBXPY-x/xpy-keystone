@@ -1,4 +1,4 @@
-# XPY keystone X1.0 更新日志
+# XPY keystone X1.1 更新日志
 
 - **界面与主题**
   - 默认强调色恢复为绿色。
@@ -31,10 +31,17 @@
 - **备份与模块信息**
   - 卸载模块时保留用户备份和内部恢复备份。
   - 模块名称：`XPY keystone`。
-  - 版本：`X1.0`。
-  - versionCode：`10010`。
-  - 文件名：`XPY-Keystone X1.0.zip`。
-  - SHA-256：`519803e543a47d43d35eebefada2b29e42be1c893fda4d417b6a641829d6d0b6`。
+  - 版本：`X1.1`。
+  - versionCode：`10013`。
+  - 文件名：`XPY Keystone X1.1.zip`。
+  - SHA-256：`821e954c7e2ae4de5a66a0a0e06e65b9a6b388d6c4c6e8bd1a2d541e670deda0`。
+
+## X1.1 修复
+
+- 修复服务端返回数字 version 时被误判为云端未连接的问题。
+- 兼容当前 CMK 290 KeyMint 返回的精确 `ok` 导入成功结果，同时继续执行 `valid=true` 回读。
+- 修复模块升级后重复执行首次初始化的问题；升级会保留设备已有初始化完成状态。
+- WebUI 首屏先读取最近网络状态，再后台刷新云端探测，减少等待时间。
 
 ## 历史客户端改进
 

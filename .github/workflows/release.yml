@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Release tag, for example X1.0
+        description: Release tag, for example X1.1
         required: false
         type: string
       asset_url:
@@ -24,7 +24,7 @@ permissions:
 
 env:
   VERSION: ${{ inputs.version || github.ref_name }}
-  ZIP_NAME: XPY-Keystone X1.0.zip
+  ZIP_NAME: XPY Keystone X1.1.zip
 
 jobs:
   publish:
@@ -90,8 +90,8 @@ jobs:
         env:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
           NOTES_INPUT: ${{ inputs.changelog }}
-          ZIP_PATH: XPY-Keystone X1.0.zip
-          SHA_PATH: XPY-Keystone X1.0.zip.sha256
+          ZIP_PATH: XPY Keystone X1.1.zip
+          SHA_PATH: XPY Keystone X1.1.zip.sha256
         run: |
           if [ -n "$NOTES_INPUT" ]; then
             export NOTES="$NOTES_INPUT"
