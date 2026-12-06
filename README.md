@@ -21,6 +21,7 @@ XPY Keystone 是面向 Android Root 设备的 KeyMint / Keybox 管理与设备�
 | 备份或恢复 | [备份与恢复指南](https://ydybxpy-x.github.io/xpy-keystone/guide/backup) |
 | Integrity、Attestation Key 或 SOTER 报错 | [认证故障排查](https://ydybxpy-x.github.io/xpy-keystone/troubleshooting/integrity-and-soter) |
 | 其他问题 | [FAQ](https://ydybxpy-x.github.io/xpy-keystone/faq/) · [故障排查索引](https://ydybxpy-x.github.io/xpy-keystone/troubleshooting/) |
+| 准备诊断材料或提交反馈 | [诊断与反馈材料准备](https://ydybxpy-x.github.io/xpy-keystone/diagnostics) |
 
 ## 项目能做什么
 

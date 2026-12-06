@@ -14,6 +14,7 @@ export default defineConfig({
       { text: '使用指南', link: '/guide/installation' },
       { text: '故障排查', link: '/troubleshooting/' },
       { text: '常见问题', link: '/faq/' },
+      { text: '诊断与反馈', link: '/diagnostics' },
       { text: '关于项目', link: '/about' },
       { text: 'GitHub', link: 'https://github.com/YDYBXPY-x/xpy-keystone' }
     ],
@@ -23,6 +24,7 @@ export default defineConfig({
         items: [
           { text: '手册首页与快速导航', link: '/' },
           { text: '关于项目与反馈', link: '/about' },
+          { text: '诊断材料准备', link: '/diagnostics' },
           { text: '安装与更新', link: '/guide/installation' },
           { text: '首次启动与连接状态', link: '/guide/first-run' }
         ]
