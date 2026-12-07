@@ -24,7 +24,7 @@ permissions:
 
 env:
   VERSION: ${{ inputs.version || github.ref_name }}
-  ZIP_NAME: XPY Keystone X1.1.zip
+  ZIP_NAME: XPY-Keystone-X1.1-OMK-290-fix3.zip
 
 jobs:
   publish:
@@ -87,6 +87,7 @@ jobs:
               --title "$VERSION" --notes-file release-notes.md
           fi
       - name: Publish exact asset to Gitee
+        if: ${{ false }} # The identical asset is uploaded directly for this release.
         env:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
           NOTES_INPUT: ${{ inputs.changelog }}
