@@ -4,6 +4,16 @@
 
 XPY Keystone 是面向 Android Root 设备的 KeyMint / Keybox 管理与设备认证辅助模块。它通过 WebUI 提供证书状态查看、Keybox 管理、SOTER 身份与应用作用域设置，以及系统诊断等功能。
 
+## ⚠️ X5.0 签名变更，需先卸载再安装
+
+本版模块签名与旧版不同，**不能覆盖安装**。请按顺序操作：
+
+1. 在模块管理器中卸载旧的 XPY Keystone（以及伴生模块 XPY Keystone MFR Hook，如果装过）
+2. 重启设备
+3. 安装 X5.0 主模块与同版本伴生模块，再重启一次
+
+卸载不会清除 Keybox、应用作用域配置和 SOTER 身份材料，重装后仍可继续使用。
+
 <div align="center">
 
 [用户手册](https://ydybxpy-x.github.io/xpy-keystone/) · [GitHub 项目主站](https://github.com/YDYBXPY-x/xpy-keystone) · [GitHub 主 Release](https://github.com/YDYBXPY-x/xpy-keystone/releases) · [Gitee 国内下载镜像](https://gitee.com/ydybxpy/xpy-keystone/releases) · [项目说明与反馈](https://ydybxpy-x.github.io/xpy-keystone/about)

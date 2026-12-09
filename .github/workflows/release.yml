@@ -7,11 +7,15 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Release tag, for example X1.1
+        description: Release tag, for example X5.0
         required: false
         type: string
       asset_url:
-        description: Optional public HTTPS URL of the exact module ZIP
+        description: Optional public HTTPS URL of the exact main module ZIP
+        required: false
+        type: string
+      hook_url:
+        description: Optional public HTTPS URL of the exact companion module ZIP
         required: false
         type: string
       changelog:
@@ -24,7 +28,8 @@ permissions:
 
 env:
   VERSION: ${{ inputs.version || github.ref_name }}
-  ZIP_NAME: XPY Keystone X1.1.zip
+  ZIP_NAME: XPY Keystone ${{ inputs.version || github.ref_name }}.zip
+  HOOK_NAME: XPY Keystone MFR Hook ${{ inputs.version || github.ref_name }}.zip
 
 jobs:
   publish:
@@ -34,29 +39,37 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify or download exact release asset
+
+      - name: Verify or download exact release assets
         env:
           ASSET_URL: ${{ inputs.asset_url }}
+          HOOK_URL: ${{ inputs.hook_url }}
         run: |
           python - <<'PY'
           import os
           import urllib.request
           from urllib.parse import urlparse
-          filename = os.environ['ZIP_NAME']
-          url = os.environ.get('ASSET_URL', '').strip()
-          if url:
-              if urlparse(url).scheme != 'https':
-                  raise SystemExit('asset_url must use HTTPS')
-              req = urllib.request.Request(url, headers={'User-Agent': 'XPY-Keystone-release'})
-              with urllib.request.urlopen(req, timeout=90) as response, open(filename, 'wb') as out:
-                  out.write(response.read())
-          if not os.path.isfile(filename):
-              raise SystemExit(f'missing release asset: {filename}')
-          data = open(filename, 'rb').read()
-          if not data.startswith(bytes((0x50, 0x4b, 0x03, 0x04))):
-              raise SystemExit('release asset is not a ZIP archive')
+
+          pairs = [
+              (os.environ['ZIP_NAME'], os.environ.get('ASSET_URL', '').strip()),
+              (os.environ['HOOK_NAME'], os.environ.get('HOOK_URL', '').strip()),
+          ]
+          for filename, url in pairs:
+              if url:
+                  if urlparse(url).scheme != 'https':
+                      raise SystemExit('asset url must use HTTPS')
+                  req = urllib.request.Request(url, headers={'User-Agent': 'XPY-Keystone-release'})
+                  with urllib.request.urlopen(req, timeout=90) as response, open(filename, 'wb') as out:
+                      out.write(response.read())
+              if not os.path.isfile(filename):
+                  raise SystemExit(f'missing release asset: {filename}')
+              data = open(filename, 'rb').read()
+              if not data.startswith(bytes((0x50, 0x4b, 0x03, 0x04))):
+                  raise SystemExit(f'not a ZIP archive: {filename}')
           PY
           sha256sum "$ZIP_NAME" > "$ZIP_NAME.sha256"
+          sha256sum "$HOOK_NAME" > "$HOOK_NAME.sha256"
+
       - name: Create or update GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -67,35 +80,37 @@ jobs:
           else
             cp CHANGELOG.txt release-notes.md
           fi
-          if gh release view "$VERSION" >/dev/null 2>&1; then
-            mkdir -p existing-release
-            gh release download "$VERSION" --pattern "$ZIP_NAME" --dir existing-release || true
-            if [ -f "existing-release/$ZIP_NAME" ]; then
-              EXISTING_SHA=$(sha256sum "existing-release/$ZIP_NAME" | cut -d' ' -f1)
-              CURRENT_SHA=$(sha256sum "$ZIP_NAME" | cut -d' ' -f1)
-              [ "$EXISTING_SHA" = "$CURRENT_SHA" ] || {
-                echo 'Existing GitHub release asset differs'
-                exit 1
-              }
-              gh release upload "$VERSION" "$ZIP_NAME.sha256" --clobber
-            else
-              gh release upload "$VERSION" "$ZIP_NAME" "$ZIP_NAME.sha256" --clobber
+          for NAME in "$ZIP_NAME" "$HOOK_NAME"; do
+            SHA="$NAME.sha256"
+            if [ ! -f "$SHA" ]; then
+              sha256sum "$NAME" > "$SHA"
             fi
+          done
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release upload "$VERSION" \
+              "$ZIP_NAME" "$ZIP_NAME.sha256" \
+              "$HOOK_NAME" "$HOOK_NAME.sha256" --clobber
             gh release edit "$VERSION" --title "$VERSION" --notes-file release-notes.md
           else
-            gh release create "$VERSION" "$ZIP_NAME" "$ZIP_NAME.sha256" \
+            gh release create "$VERSION" \
+              "$ZIP_NAME" "$ZIP_NAME.sha256" \
+              "$HOOK_NAME" "$HOOK_NAME.sha256" \
               --title "$VERSION" --notes-file release-notes.md
           fi
-      - name: Publish exact asset to Gitee
+
+      - name: Publish exact assets to Gitee
         env:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
           NOTES_INPUT: ${{ inputs.changelog }}
-          ZIP_PATH: XPY Keystone X1.1.zip
-          SHA_PATH: XPY Keystone X1.1.zip.sha256
         run: |
           if [ -n "$NOTES_INPUT" ]; then
             export NOTES="$NOTES_INPUT"
           else
             export NOTES="$(cat CHANGELOG.txt)"
           fi
+          export ZIP_PATH="$ZIP_NAME"
+          export SHA_PATH="$ZIP_NAME.sha256"
+          python tools/publish_release.py
+          export ZIP_PATH="$HOOK_NAME"
+          export SHA_PATH="$HOOK_NAME.sha256"
           python tools/publish_release.py
